@@ -12,9 +12,9 @@
 // onPress={Auth}
 //           disabled={loading}
 
-import { Text, View, TextInput, TouchableOpacity, Alert, Platform } from 'react-native';
+import { Text, View, TextInput, TouchableOpacity, Alert, Platform, Modal } from 'react-native';
 import { useState } from 'react';
-import { signInWithEmailAndPassword } from 'firebase/auth';
+import { signInWithEmailAndPassword, sendPasswordResetEmail} from 'firebase/auth';
 import { auth } from '../firebaseConfig';
 
 // Identifies desktop operating systems and web browsers
@@ -35,6 +35,8 @@ export default function Login(props) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
+  const [showFP, setshowFP] = useState(false);
+  const [FPemail, setFPemail] = useState('')
 
 
   const Auth = async () => {
@@ -93,9 +95,38 @@ export default function Login(props) {
     }
   };
 
+  // const AuthFP = async () => {
+  //   console.log('Email Check, ')
+  //   console.log(FPemail)
+  //   if (Platform.OS == 'web') {
+  //     try {
+  //     await sendPasswordResetEmail(getAuth(), FPemail.trim());
+  //     alert("Check your inbox", "Password reset link sent.")
+  //   } catch (e) {
+  //     alert("Error", e.code === "auth/invalid-email" ? "Invalid email" : e.message);
+  //   }
+  // } else {
+  //   try {
+  //     await sendPasswordResetEmail(getAuth(), FPemail.trim());
+  //     Alert.alert("Check your inbox", "Password reset link sent.")
+  //   } catch (e) {
+  //     Alert.alert("Error", e.code === "auth/invalid-email" ? "Invalid email" : e.message);
+  // }
+    
+  // }};
+
+  const AuthFP = async () => {
+  try {
+    await sendPasswordResetEmail(auth, FPemail.trim());
+    Platform.OS === 'web' ? alert('Password reset link sent. Check your inbox.') : Alert.alert('Check your inbox', 'Password reset link sent.');
+  } catch (e) {
+    const msg = e.code === 'auth/invalid-email' ? 'Invalid email' : e.message;
+    Platform.OS === 'web' ? alert(msg) : Alert.alert('Error', msg);
+  }
+};
 
   return(
-<View style={{flex:1, backgroundColor:'#F95738'}}>
+<View style={{flex:1, backgroundColor:'#F95738', alignItems:'center'}}>
 <View style={{height:40}}>
 </View>
 <View style={{height:40, alignItems:'center', backgroundColor:'green', borderRadius:100}}>
@@ -113,10 +144,10 @@ export default function Login(props) {
 
 <View style={{height:40}}></View>
 
-<View style={{height:200, alignItems:'center', justifyContent:'center', backgroundColor:'#177E89', borderRadius:100}}>
+<View style={{alignItems:'center', justifyContent:'center', backgroundColor:'#177E89', borderRadius:100, height: 160, width:422}}> {/*height:243*/}
 <TextInput style={{borderColor:'black', borderWidth:3, borderRadius:20, paddingLeft:10, width:300}} placeholder="Username" value={email} onChangeText={setEmail} keyboardType="email-address" autoCapitalize="none"></TextInput>
 
-<View style={{height:10}}>
+<View style={{height:20}}>
 </View>
 
 <TextInput style={{borderColor:'black', borderWidth:3, borderRadius:20, paddingLeft:10, width:300}} placeholder="Password" value={password} onChangeText={setPassword} secureTextEntry={true}></TextInput>
@@ -128,7 +159,28 @@ export default function Login(props) {
 <Text style={{fontSize:20}}>Login</Text>
 </TouchableOpacity>
 
+<View style={{height:5}}>
 </View>
+
+<TouchableOpacity activeOpacity={0.3} onPress={()=>setshowFP(true)}>
+<Text style={{color:'#0202fed7', fontWeight:'bold'}}>Forgot Password?</Text>
+</TouchableOpacity>
+
+</View>
+
+<Modal
+        visible={showFP}
+        transparent
+        onRequestClose={() => setshowFP(false)}>
+        <View style={{flex: 1, justifyContent:'center', alignItems:'center'}}>
+        <View style={{backgroundColor: '#de2c08', justifyContent:'center', alignItems:'center', height:200, width:300, borderRadius:100}}> {/* Style background and other stuff here */}
+        <Text style={{color:'green', fontWeight:'bold', fontSize:30}}>Change Password</Text>
+        <TextInput placeholder='Your Email' value={FPemail} onChangeText={setFPemail} style={{borderColor:'black', borderRadius:5, borderWidth:3, width:200}}></TextInput>
+        <TouchableOpacity onPress={()=>{setshowFP(false); AuthFP(); {/* Add Alert in 'Auth' function */}}}><Text style={{color:'#0202fed7'}}>Submit</Text></TouchableOpacity>
+        <TouchableOpacity onPress={()=>setshowFP(false)}><Text style={{color:'#0202fed7'}}>Cancel</Text></TouchableOpacity>
+        </View>
+        </View>
+        </Modal>
 
 <View style={{height:120}}></View>
 

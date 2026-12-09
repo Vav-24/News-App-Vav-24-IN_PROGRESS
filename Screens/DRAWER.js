@@ -1,16 +1,16 @@
 import {Alert, Platform} from 'react-native'
 import { NavigationContainer } from '@react-navigation/native';
 import { createDrawerNavigator, DrawerContentScrollView, DrawerItemList, DrawerItem } from '@react-navigation/drawer'; 
-import './pollyfield';
+import '../pollyfield';
 import { Ionicons } from '@expo/vector-icons';
 import { Entypo } from '@expo/vector-icons';
-import {useSettings} from './settingcontext'
+import {useSettings} from '../settingcontext'
 import {signOut} from 'firebase/auth'
-import {auth} from './firebaseConfig'
+import {auth} from '../firebaseConfig'
 
-import Account from './Screens/Account';
-import CalendarScreen from './Screens/Calendar';
-import News_Stack from './News_Stack';
+import Account from './Account';
+import CalendarScreen from './Calendar';
+import News_Stack from '../News_Stack';
 
 
 const Drawer = createDrawerNavigator();

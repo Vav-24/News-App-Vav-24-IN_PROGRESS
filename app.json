@@ -10,7 +10,7 @@
     "splash": {
       "image": "./assets/News_Icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "purple"
+      "backgroundColor": "#800080"
     },
     "ios": {
       "supportsTablet": true

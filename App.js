@@ -11,7 +11,7 @@ import { useEffect, useState } from 'react'; import { View, ActivityIndicator } 
 
 // we need to import all the screens
 import Signup from './Screens/Signup'
-import DRAWER from './DRAWER'
+import DRAWER from './Screens/DRAWER'
 import Login from './Screens/Login'
 
 // we need to create instance for createStackNavigator
